@@ -174,6 +174,7 @@ input,textarea{font-family:inherit; font-size:16px; color:var(--ink)}
 .st:before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
 .st-pending{background:var(--amber-soft); color:var(--amber)}
 .st-confirmed{background:var(--brand-soft); color:var(--brand2)}
+.st-arrived{background:var(--amber-soft); color:var(--amber)}
 .st-attended{background:var(--mint-soft); color:var(--mint)}
 .st-noshow{background:var(--rose-soft); color:var(--rose)}
 .st-cancelled{background:var(--slate-soft); color:var(--slate)}
@@ -201,7 +202,7 @@ input,textarea{font-family:inherit; font-size:16px; color:var(--ink)}
 .stat{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:8px 6px; text-align:center}
 .stat b{display:block; font-size:18px; font-weight:800; font-variant-numeric:tabular-nums}
 .stat span{font-size:10px; color:rgba(255,255,255,.62)}
-.stat.p b{color:#FFD48A} .stat.c b{color:#9FB4FF} .stat.a b{color:#7DF0CB}
+.stat.p b{color:#FFD48A} .stat.w b{color:#FFD48A} .stat.c b{color:#9FB4FF} .stat.a b{color:#7DF0CB}
 .search{display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:0 12px; margin-top:12px}
 .search input{flex:1; border:0; background:none; padding:12px 0; outline:none}
 .search svg{color:var(--muted); flex:0 0 auto}
@@ -288,9 +289,10 @@ const SB = {
 
 const DAY_NAMES = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const STATUS = {
-  pending:   { label: "بانتظار التأكيد", cls: "st-pending" },
+  pending:   { label: "محجوز",          cls: "st-pending" },
   confirmed: { label: "مؤكد",           cls: "st-confirmed" },
-  attended:  { label: "تم الحضور",       cls: "st-attended" },
+  arrived:   { label: "وصل",            cls: "st-arrived" },
+  attended:  { label: "حضر",            cls: "st-attended" },
   noshow:    { label: "لم يحضر",         cls: "st-noshow" },
   cancelled: { label: "ملغي",            cls: "st-cancelled" }
 };
@@ -702,8 +704,8 @@ function viewTicket(code) {
 /* ====== شاشة 4: متابعة المريض ====== */
 function trackTimeline(booking) {
   const s = booking.status;
-  const idx = s === "cancelled" ? -1 : (s === "attended" ? 2 : (s === "confirmed" ? 1 : 0));
-  const items = [["تم الحجز", idx >= 0], ["تأكيد العيادة", idx >= 1], ["الحضور", idx >= 2]];
+  const idx = s === "cancelled" ? -1 : (s === "attended" ? 3 : (s === "arrived" ? 2 : (s === "confirmed" ? 1 : 0)));
+  const items = [["تم الحجز", idx >= 0], ["تأكيد العيادة", idx >= 1], ["وصل", idx >= 2], ["حضر", idx >= 3]];
   return '<div class="tl">' + items.map((it, i) =>
     '<div class="' + (it[1] ? (i === idx ? "now done" : "done") : "") + '">' + esc(it[0]) + '</div>').join("") + '</div>';
 }
@@ -772,14 +774,13 @@ function bookingRow(b) {
   const acts = [];
   if (b.status === "pending") {
     acts.push(['confirmed', 'تأكيد', 'p']);
-    acts.push(['attended', 'حضر', 'ok']);
     acts.push(['cancelled', 'إلغاء', 'dg']);
   } else if (b.status === "confirmed") {
+    acts.push(['arrived', 'وصل', 'p']);
+    acts.push(['cancelled', 'إلغاء', 'dg']);
+  } else if (b.status === "arrived") {
     acts.push(['attended', 'حضر', 'ok']);
     acts.push(['noshow', 'لم يحضر', 'warn']);
-    acts.push(['cancelled', 'إلغاء', 'dg']);
-  } else {
-    acts.push(['confirmed', 'رجوع', '']);
   }
   return '<div class="bk ' + (b.status === "cancelled" ? "dim" : "") + '">' +
     '<div class="bk-top">' +
@@ -790,9 +791,9 @@ function bookingRow(b) {
       '<span class="st ' + st.cls + '">' + st.label + '</span>' +
     '</div>' +
     (b.note ? '<div class="small mt" style="background:#FBFCFE;border-radius:10px;padding:7px 10px">' + esc(b.note) + '</div>' : '') +
-    '<div class="bk-acts">' + acts.map(a =>
+    (acts.length ? '<div class="bk-acts">' + acts.map(a =>
       '<button class="abtn ' + a[2] + '" data-act="set-status" data-id="' + esc(b.id) + '" data-status="' + a[0] + '">' + a[1] + '</button>'
-    ).join("") + '</div>' +
+    ).join("") + '</div>' : '') +
   '</div>';
 }
 
@@ -851,11 +852,13 @@ function viewDashboard() {
   const data = d.data;
   const stats = data.stats || {};
   const q = d.q.trim();
+  const arrivedCount = (data.bookings || []).filter(b => b.status === "arrived").length;
   const list = (data.bookings || []).filter(b =>
     !q || b.name.indexOf(q) >= 0 || b.phone.indexOf(digitsOnly(q) || q) >= 0 || b.code.indexOf(q) >= 0);
   const isToday = d.day === cairoToday();
-  const upcoming = list.filter(b => b.status === "pending" || b.status === "confirmed")
-    .sort((a, b) => String(a.slot || "").localeCompare(String(b.slot || "")));
+  const statusPriority = { arrived: 0, confirmed: 1, pending: 2 };
+  const upcoming = list.filter(b => b.status === "pending" || b.status === "confirmed" || b.status === "arrived")
+    .sort((a, b) => (statusPriority[a.status] - statusPriority[b.status]) || String(a.slot || "").localeCompare(String(b.slot || "")));
   const finished = list.filter(b => b.status === "attended" || b.status === "noshow" || b.status === "cancelled")
     .sort((a, b) => String(a.slot || "").localeCompare(String(b.slot || "")));
   const groups = !list.length ?
@@ -882,8 +885,8 @@ function viewDashboard() {
       '</div>' +
       '<div class="small" style="color:rgba(255,255,255,.6);margin-top:2px">' + esc(fmtDay(d.day)) + (data.closed ? " · العيادة مقفولة" : "") + '</div>' +
       '<div class="stats">' +
-        '<div class="stat"><b>' + (stats.total || 0) + '</b><span>إجمالي</span></div>' +
-        '<div class="stat p"><b>' + (stats.pending || 0) + '</b><span>منتظر</span></div>' +
+        '<div class="stat"><b>' + (stats.total || 0) + '</b><span>الإجمالي</span></div>' +
+        '<div class="stat w"><b>' + arrivedCount + '</b><span>في الانتظار</span></div>' +
         '<div class="stat c"><b>' + (stats.confirmed || 0) + '</b><span>مؤكد</span></div>' +
         '<div class="stat a"><b>' + (stats.attended || 0) + '</b><span>حضر</span></div>' +
       '</div>' +
