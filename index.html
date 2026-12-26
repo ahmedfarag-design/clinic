@@ -205,6 +205,12 @@ input,textarea{font-family:inherit; font-size:16px; color:var(--ink)}
 .search{display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:0 12px; margin-top:12px}
 .search input{flex:1; border:0; background:none; padding:12px 0; outline:none}
 .search svg{color:var(--muted); flex:0 0 auto}
+.booking-group{margin-top:16px}
+.booking-group + .booking-group{margin-top:22px; padding-top:16px; border-top:1px solid var(--line)}
+.booking-group-title{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0; padding:10px 12px; border-radius:12px; background:#EAF0FF; color:#2344B8; font-size:14px; font-weight:800}
+.booking-group-title span{font-size:11px; opacity:.72}
+.booking-group.finished .booking-group-title{background:#EEF1F5; color:#526076}
+.group-empty{padding:11px 12px; color:var(--muted); font-size:12px}
 .bk{background:#fff; border:1px solid var(--line); border-radius:18px; padding:13px 14px; margin-top:10px; box-shadow:var(--sh)}
 .bk.dim{opacity:.66}
 .bk-top{display:flex; align-items:center; gap:10px}
@@ -412,10 +418,17 @@ function currentRoute() {
   return { name: parts[0] || "doctor", arg: parts[1] || null };
 }
 function go(path) { location.hash = "#/" + path; }
+function resetDashboard() {
+  store.dash = { pin: "", key: "", day: cairoToday(), data: null, busy: false, err: null, q: "", quick: null, avail: null, quickBusy: false };
+  try { sessionStorage.removeItem("clinic.pin"); } catch (e) {}
+}
+let lastRouteName = currentRoute().name;
 window.addEventListener("hashchange", () => {
+  const r = currentRoute();
+  if (lastRouteName === "dashboard" && r.name !== "dashboard") resetDashboard();
+  lastRouteName = r.name;
   window.scrollTo(0, 0);
   render();
-  const r = currentRoute();
   if (r.name === "book" && store.book.day && !store.book.avail) loadAvail(store.book.day);
   if (r.name === "dashboard" && store.dash.key && !store.dash.data) dashLoad();
 });
@@ -841,6 +854,19 @@ function viewDashboard() {
   const list = (data.bookings || []).filter(b =>
     !q || b.name.indexOf(q) >= 0 || b.phone.indexOf(digitsOnly(q) || q) >= 0 || b.code.indexOf(q) >= 0);
   const isToday = d.day === cairoToday();
+  const upcoming = list.filter(b => b.status === "pending" || b.status === "confirmed")
+    .sort((a, b) => String(a.slot || "").localeCompare(String(b.slot || "")));
+  const finished = list.filter(b => b.status === "attended" || b.status === "noshow" || b.status === "cancelled")
+    .sort((a, b) => String(a.slot || "").localeCompare(String(b.slot || "")));
+  const groups = !list.length ?
+    '<div class="empty"><b>' + (q ? "مفيش نتائج للبحث ده" : "مفيش حجوزات في اليوم ده") + '</b>' +
+    (q ? "جرّب رقم تاني." : "تقدر تضيف حجز من التليفون في ثانية.") + '</div>' :
+    '<section class="booking-group"><h2 class="booking-group-title">اللي جاي <span>' + upcoming.length + '</span></h2>' +
+      (upcoming.length ? upcoming.map(bookingRow).join("") : '<div class="group-empty">مفيش حجوزات جاية.</div>') +
+    '</section>' +
+    '<section class="booking-group finished"><h2 class="booking-group-title">خلصوا <span>' + finished.length + '</span></h2>' +
+      (finished.length ? finished.map(bookingRow).join("") : '<div class="group-empty">مفيش حجوزات خلصت.</div>') +
+    '</section>';
 
   return '<div class="wrap">' +
     '<div class="dash">' +
@@ -871,9 +897,7 @@ function viewDashboard() {
       '<span>' + (isToday ? "النهاردة" : esc(fmtDayShort(d.day))) + ' · اتحدّث ' + esc(new Date().toLocaleTimeString("ar-EG-u-nu-latn", { hour: "2-digit", minute: "2-digit" })) + '</span>' +
     '</div>' +
 
-    (list.length ? list.map(bookingRow).join("") :
-      '<div class="empty"><b>' + (q ? "مفيش نتائج للبحث ده" : "مفيش حجوزات في اليوم ده") + '</b>' +
-      (q ? "جرّب رقم تاني." : "تقدر تضيف حجز من التليفون في ثانية.") + '</div>') +
+    groups +
 
     '<div style="height:70px"></div>' +
   '</div>' +
@@ -1001,7 +1025,7 @@ async function dashLogin() {
     const r = await rpc("clinic_day", { p_pin: candidate, p_day: d.day || cairoToday() });
     if (r && r.ok) {
       d.key = candidate; d.pin = ""; d.data = r; d.err = null;
-      try { sessionStorage.setItem("clinic.pin", candidate); } catch (e) {}
+      try { sessionStorage.removeItem("clinic.pin"); } catch (e) {}
     } else {
       d.pin = ""; d.err = ERRORS.pin;
     }
@@ -1179,10 +1203,7 @@ document.addEventListener("click", async (ev) => {
 async function boot() {
   try { store.last = JSON.parse(localStorage.getItem("clinic.last") || "null"); } catch (e) { store.last = null; }
   store.dash.day = cairoToday();
-  try {
-    const saved = sessionStorage.getItem("clinic.pin");
-    if (saved) store.dash.key = saved;
-  } catch (e) {}
+  try { sessionStorage.removeItem("clinic.pin"); } catch (e) {}
 
   try {
     store.info = await rpc("clinic_info");
