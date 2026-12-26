@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1726">
+<title>عيادة النور — احجز ميعادك</title>
+<meta name="description" content="حجز ميعاد في عيادة النور للأطفال: اختار اليوم والميعاد، واعرف حالة حجزك برقم الموبايل ورقم الحجز.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F5BFF'/%3E%3Cpath d='M32 16v32M16 32h32' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1726; --ink2:#3C4B60; --muted:#6D7C90;
+  --bg:#F2F6FC; --card:#FFFFFF; --line:#E3EAF3; --line2:#EDF2F8;
+  --brand:#2F5BFF; --brand2:#1B3ED1; --brand-soft:#EAF0FF;
+  --mint:#0C9D74; --mint-soft:#E4F7F0;
+  --amber:#C07A0A; --amber-soft:#FDF2DF;
+  --rose:#D8383D; --rose-soft:#FDECEC;
+  --slate:#7D8CA1; --slate-soft:#EFF3F8;
+  --r:20px; --r-sm:14px;
+  --sh:0 10px 28px rgba(14,23,38,.07), 0 1px 3px rgba(14,23,38,.05);
+  --sh-lg:0 18px 44px rgba(14,23,38,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Almarai',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{margin:0; line-height:1.35; font-weight:800}
+p{margin:0}
+button{font-family:inherit; font-size:inherit; cursor:pointer; border:0; background:none; color:inherit}
+a{color:var(--brand); text-decoration:none}
+input,textarea{font-family:inherit; font-size:16px; color:var(--ink)}
+.wrap{max-width:540px; margin:0 auto; padding:0 16px 140px}
+.wrap.short{padding-bottom:40px}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.topbar{position:sticky; top:0; z-index:30; background:rgba(242,246,252,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line2)}
+.topbar .in{max-width:540px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:10px}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.logo{width:34px; height:34px; border-radius:11px; background:linear-gradient(135deg,#2F5BFF,#7C93FF); display:grid; place-items:center; flex:0 0 auto; box-shadow:0 6px 14px rgba(47,91,255,.32)}
+.brand b{font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand span{display:block; font-size:11.5px; color:var(--muted); font-weight:400; margin-top:-3px}
+.tb-btn{margin-inline-start:auto; font-size:12.5px; font-weight:700; color:var(--ink2); background:#fff; border:1px solid var(--line); padding:7px 12px; border-radius:11px; white-space:nowrap}
+.tb-btn:active{transform:scale(.97)}
+
+/* hero */
+.hero{position:relative; overflow:hidden; margin-top:14px; border-radius:26px; padding:22px 20px 18px; color:#fff;
+  background:linear-gradient(155deg,#101E3C 0%,#1B3ED1 62%,#2F5BFF 100%); box-shadow:0 20px 44px rgba(27,62,209,.26)}
+.hero:after{content:""; position:absolute; inset:auto -40px -70px auto; width:210px; height:210px; border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 68%)}
+.hero-top{display:flex; align-items:center; gap:8px; margin-bottom:12px; position:relative}
+.pill{font-size:11.5px; font-weight:700; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,.16); color:#fff; backdrop-filter:blur(4px)}
+.pill.open{background:rgba(24,220,163,.22); color:#B9FFE9}
+.pill.closed{background:rgba(255,255,255,.14); color:#FFD9D9}
+.hero h1{font-size:25px; letter-spacing:-.2px; position:relative}
+.hero .spec{font-size:13.5px; color:rgba(255,255,255,.82); margin-top:4px; position:relative}
+.hero-meta{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:18px; position:relative}
+.hero-meta div{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:9px 8px; text-align:center}
+.hero-meta span{display:block; font-size:10.5px; color:rgba(255,255,255,.72); margin-bottom:2px}
+.hero-meta b{font-size:14.5px; font-weight:800}
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:800; font-size:15px;
+  padding:14px 18px; border-radius:16px; transition:transform .12s ease, box-shadow .12s ease; width:100%}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--brand); color:#fff; box-shadow:0 10px 22px rgba(47,91,255,.28)}
+.btn.dark{background:var(--ink); color:#fff}
+.btn.ghost{background:#fff; color:var(--ink); border:1px solid var(--line)}
+.btn.soft{background:var(--brand-soft); color:var(--brand2)}
+.btn[disabled]{opacity:.45; box-shadow:none; cursor:not-allowed}
+.btn.sm{padding:10px 14px; font-size:13.5px; border-radius:13px; width:auto}
+.hero-cta{margin-top:16px; display:grid; gap:9px; position:relative}
+.hero-cta .btn.ghost{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.22); color:#fff}
+
+/* cards */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:16px; box-shadow:var(--sh); margin-top:12px}
+.card h2{font-size:14px; color:var(--muted); font-weight:700; letter-spacing:.1px; margin-bottom:10px}
+.row{display:flex; gap:10px; align-items:flex-start}
+.row .ico{width:34px; height:34px; border-radius:11px; background:var(--brand-soft); display:grid; place-items:center; flex:0 0 auto; color:var(--brand2)}
+.row .txt b{display:block; font-size:14.5px}
+.row .txt span{font-size:13px; color:var(--muted)}
+.kv{display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line2); font-size:13.5px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted)}
+.kv b{font-weight:700}
+.steps{counter-reset:s; display:grid; gap:12px}
+.steps li{list-style:none; display:flex; gap:11px; font-size:13.5px; color:var(--ink2)}
+.steps li:before{counter-increment:s; content:counter(s); width:26px; height:26px; border-radius:9px; background:var(--ink); color:#fff;
+  font-weight:800; font-size:12.5px; display:grid; place-items:center; flex:0 0 auto}
+.steps b{display:block; color:var(--ink); font-size:14px}
+.note{background:var(--slate-soft); border-radius:14px; padding:12px 14px; font-size:13px; color:var(--ink2)}
+.foot{margin-top:18px; text-align:center; font-size:11.5px; color:var(--muted); line-height:1.9}
+.foot a{color:var(--ink2); font-weight:700; text-decoration:underline; text-decoration-color:var(--line)}
+
+/* page head */
+.phead{display:flex; align-items:center; gap:10px; padding:14px 0 6px}
+.phead .back{width:38px; height:38px; border-radius:12px; background:#fff; border:1px solid var(--line); display:grid; place-items:center; flex:0 0 auto}
+.phead h1{font-size:18px}
+.phead p{font-size:12.5px; color:var(--muted)}
+
+/* stepper */
+.stepper{display:flex; gap:6px; margin:10px 0 4px}
+.stepper i{flex:1; height:4px; border-radius:99px; background:var(--line); transition:background .2s}
+.stepper i.on{background:var(--brand)}
+
+/* day strip */
+.days{display:flex; gap:8px; overflow-x:auto; padding:4px 2px 8px; scrollbar-width:none; -ms-overflow-style:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto; min-width:66px; padding:9px 8px 8px; border-radius:15px; background:#fff; border:1px solid var(--line);
+  text-align:center; transition:.15s; box-shadow:0 1px 2px rgba(14,23,38,.03)}
+.day span{display:block; font-size:11px; color:var(--muted); font-weight:700}
+.day b{display:block; font-size:17px; font-weight:800; line-height:1.5}
+.day.on{background:var(--ink); border-color:var(--ink); color:#fff; box-shadow:0 8px 18px rgba(14,23,38,.2)}
+.day.on span{color:rgba(255,255,255,.7)}
+.day em{display:block; font-size:9.5px; font-style:normal; color:var(--brand); font-weight:700; margin-top:1px}
+.day.on em{color:#9FB4FF}
+
+/* slots */
+.shift{font-size:11.5px; font-weight:700; color:var(--muted); margin:12px 0 7px; display:flex; align-items:center; gap:8px}
+.shift:after{content:""; flex:1; height:1px; background:var(--line2)}
+.slots{display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:8px}
+.slot{padding:9px 6px; border-radius:13px; background:#fff; border:1px solid var(--line); text-align:center; transition:.12s}
+.slot b{display:block; font-size:13.5px; font-weight:800; font-variant-numeric:tabular-nums}
+.slot span{display:block; font-size:10px; color:var(--muted); margin-top:1px}
+.slot.on{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 8px 18px rgba(47,91,255,.26)}
+.slot.on span{color:rgba(255,255,255,.8)}
+.slot.full,.slot.past{background:var(--slate-soft); border-color:transparent; color:var(--slate)}
+.slot.full b,.slot.past b{text-decoration:line-through; text-decoration-thickness:1px}
+.slot:disabled{cursor:not-allowed}
+
+/* fields */
+.field{margin-top:11px}
+.field label{display:block; font-size:12.5px; font-weight:700; color:var(--ink2); margin-bottom:6px}
+.field input,.field textarea{width:100%; padding:13px 14px; border-radius:14px; border:1px solid var(--line); background:#fff; outline:none; transition:.15s}
+.field input:focus,.field textarea:focus{border-color:var(--brand); box-shadow:0 0 0 4px rgba(47,91,255,.1)}
+.field .hint{font-size:11.5px; color:var(--muted); margin-top:5px}
+.field textarea{min-height:74px; resize:vertical}
+.err{background:var(--rose-soft); color:#A9262B; border-radius:12px; padding:10px 12px; font-size:13px; margin-top:10px; font-weight:700}
+
+/* sticky cta */
+.cta{position:fixed; inset-inline:0; bottom:0; z-index:40; background:rgba(255,255,255,.94); backdrop-filter:blur(12px);
+  border-top:1px solid var(--line); padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+.cta .in{max-width:540px; margin:0 auto; display:flex; align-items:center; gap:12px}
+.cta .meta{flex:1; min-width:0}
+.cta .meta b{display:block; font-size:13.5px}
+.cta .meta span{font-size:11.5px; color:var(--muted)}
+.cta .btn{width:auto; flex:0 0 auto; padding:13px 20px}
+
+/* ticket */
+.ticket{margin-top:14px; background:#fff; border-radius:24px; box-shadow:var(--sh-lg); overflow:hidden}
+.ticket .top{background:linear-gradient(155deg,#0E1726,#1B3ED1); color:#fff; padding:24px 20px 22px; text-align:center}
+.ticket .ok{width:54px; height:54px; border-radius:50%; background:rgba(24,220,163,.18); display:grid; place-items:center; margin:0 auto 12px}
+.ticket .top h1{font-size:20px}
+.ticket .top p{font-size:12.5px; color:rgba(255,255,255,.78); margin-top:5px}
+.code-box{margin:18px auto 0; background:rgba(255,255,255,.1); border:1px dashed rgba(255,255,255,.35); border-radius:16px; padding:12px}
+.code-box span{display:block; font-size:11px; color:rgba(255,255,255,.72); letter-spacing:.5px}
+.code-box b{display:block; font-size:34px; font-weight:800; letter-spacing:8px; font-variant-numeric:tabular-nums; margin-top:2px; padding-inline-start:8px}
+.ticket .body{padding:16px 18px 18px}
+.tk-row{display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--line2); font-size:13.5px}
+.tk-row:last-of-type{border-bottom:0}
+.tk-row span{color:var(--muted)}
+.tk-row b{font-weight:700; text-align:left}
+.tk-actions{display:grid; gap:9px; margin-top:14px}
+
+/* status */
+.st{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; white-space:nowrap}
+.st:before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+.st-pending{background:var(--amber-soft); color:var(--amber)}
+.st-confirmed{background:var(--brand-soft); color:var(--brand2)}
+.st-attended{background:var(--mint-soft); color:var(--mint)}
+.st-noshow{background:var(--rose-soft); color:var(--rose)}
+.st-cancelled{background:var(--slate-soft); color:var(--slate)}
+
+/* tracking timeline */
+.tl{display:flex; align-items:flex-start; gap:0; margin:16px 0 4px}
+.tl div{flex:1; text-align:center; position:relative; font-size:10.5px; color:var(--muted)}
+.tl div:before{content:""; display:block; width:13px; height:13px; border-radius:50%; margin:0 auto 6px; background:var(--line); border:3px solid #fff; box-shadow:0 0 0 1px var(--line)}
+.tl div.done{color:var(--ink); font-weight:700}
+.tl div.done:before{background:var(--mint); box-shadow:0 0 0 1px var(--mint)}
+.tl div.now:before{background:var(--brand); box-shadow:0 0 0 4px rgba(47,91,255,.16)}
+
+/* dashboard */
+.dash{background:#0E1726; color:#fff; margin:0 -16px; padding:16px 16px 20px; border-radius:0 0 26px 26px}
+.dash-top{display:flex; align-items:center; gap:10px}
+.dash-top .logo{background:rgba(255,255,255,.12); box-shadow:none}
+.dash-top b{font-size:15px}
+.dash-top span{display:block; font-size:11.5px; color:rgba(255,255,255,.6); margin-top:-2px}
+.icon-btn{width:36px; height:36px; border-radius:11px; background:rgba(255,255,255,.1); display:grid; place-items:center; color:#fff}
+.icon-btn:first-of-type{margin-inline-start:auto}
+.dash-date{margin-top:16px; display:flex; align-items:center; gap:8px}
+.dash-date b{font-size:19px; font-weight:800; flex:1}
+.dash-date .icon-btn{background:rgba(255,255,255,.08); width:32px; height:32px; border-radius:10px}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px}
+.stat{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:8px 6px; text-align:center}
+.stat b{display:block; font-size:18px; font-weight:800; font-variant-numeric:tabular-nums}
+.stat span{font-size:10px; color:rgba(255,255,255,.62)}
+.stat.p b{color:#FFD48A} .stat.c b{color:#9FB4FF} .stat.a b{color:#7DF0CB}
+.search{display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:0 12px; margin-top:12px}
+.search input{flex:1; border:0; background:none; padding:12px 0; outline:none}
+.search svg{color:var(--muted); flex:0 0 auto}
+.bk{background:#fff; border:1px solid var(--line); border-radius:18px; padding:13px 14px; margin-top:10px; box-shadow:var(--sh)}
+.bk.dim{opacity:.66}
+.bk-top{display:flex; align-items:center; gap:10px}
+.bk-time{font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; background:var(--slate-soft); border-radius:11px; padding:6px 9px; min-width:70px; text-align:center}
+.bk-main{flex:1; min-width:0}
+.bk-main b{display:block; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bk-main span{font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+.bk-acts{display:flex; gap:6px; margin-top:11px; flex-wrap:wrap}
+.abtn{font-size:12px; font-weight:800; padding:8px 12px; border-radius:11px; background:var(--slate-soft); color:var(--ink2); flex:1; min-width:74px}
+.abtn.p{background:var(--brand); color:#fff}
+.abtn.ok{background:var(--mint-soft); color:var(--mint)}
+.abtn.warn{background:var(--amber-soft); color:var(--amber)}
+.abtn.dg{background:var(--rose-soft); color:var(--rose)}
+.abtn:active{transform:scale(.97)}
+.fab{position:fixed; inset-inline-start:16px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:45; background:var(--brand); color:#fff;
+  border-radius:999px; padding:14px 20px; font-weight:800; font-size:14px; box-shadow:0 14px 30px rgba(47,91,255,.4); display:flex; align-items:center; gap:8px}
+.fab:active{transform:scale(.97)}
+
+/* pin gate */
+.gate{min-height:100vh; background:#0E1726; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 20px 40px}
+.gate .logo{width:56px; height:56px; border-radius:18px; background:rgba(255,255,255,.1)}
+.gate h1{font-size:20px; margin-top:16px}
+.gate p{font-size:13px; color:rgba(255,255,255,.6); margin-top:5px; text-align:center}
+.dots{display:flex; gap:12px; margin:26px 0 6px}
+.dots i{width:14px; height:14px; border-radius:50%; background:rgba(255,255,255,.18); transition:.15s}
+.dots i.on{background:#fff; transform:scale(1.1)}
+.dots.shake{animation:shk .35s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pad{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; width:100%; max-width:290px; margin-top:18px}
+.pad button{height:58px; border-radius:16px; background:rgba(255,255,255,.07); color:#fff; font-size:20px; font-weight:800; font-variant-numeric:tabular-nums}
+.pad button:active{background:rgba(255,255,255,.16)}
+.pad button.wide{grid-column:span 1; font-size:14px}
+.pad .ok{background:var(--brand); grid-column:span 2}
+.gate .hintline{margin-top:18px; font-size:11.5px; color:rgba(255,255,255,.42); text-align:center}
+
+/* sheet */
+.sheet{position:fixed; inset:0; z-index:60; background:rgba(9,17,30,.5); display:flex; align-items:flex-end; backdrop-filter:blur(3px)}
+.sheet .panel{background:#fff; width:100%; max-width:540px; margin:0 auto; border-radius:24px 24px 0 0; padding:8px 18px calc(18px + env(safe-area-inset-bottom));
+  max-height:92vh; overflow:auto; animation:up .22s ease}
+@keyframes up{from{transform:translateY(28px); opacity:.6}to{transform:translateY(0); opacity:1}}
+.sheet .grab{width:44px; height:4px; border-radius:99px; background:var(--line); margin:6px auto 12px}
+.sheet h2{font-size:17px}
+.sheet .sub{font-size:12.5px; color:var(--muted); margin-top:3px}
+
+/* toast */
+.toast{position:fixed; inset-inline:0; bottom:96px; z-index:80; display:flex; justify-content:center; pointer-events:none}
+.toast div{background:#0E1726; color:#fff; font-size:13px; font-weight:700; padding:11px 18px; border-radius:14px; box-shadow:0 12px 30px rgba(9,17,30,.3); max-width:90vw}
+
+/* misc */
+.skel{height:56px; border-radius:14px; background:linear-gradient(90deg,#EDF2F8,#F7FAFD,#EDF2F8); background-size:200% 100%; animation:sh 1.2s infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.empty{text-align:center; padding:34px 10px; color:var(--muted); font-size:13.5px}
+.empty b{display:block; color:var(--ink); font-size:15px; margin-bottom:4px}
+.center{text-align:center}
+.mt{margin-top:12px} .mt2{margin-top:20px}
+.small{font-size:12px; color:var(--muted)}
+.divider{height:1px; background:var(--line2); margin:14px 0}
+@media (min-width:600px){
+  .hero h1{font-size:28px}
+  .wrap{padding-bottom:150px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" hidden></div>
+<script>
+"use strict";
+
+/* ====== إعدادات الباك-إند (Supabase مجاني) ====== */
+const SB = {
+  url: "https://pttgyiochrhhuhblrzao.supabase.co",
+  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB0dGd5aW9jaHJoaHVoYmxyemFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyNTg5NTAsImV4cCI6MjExMzgzNDk1MH0.M3jcwNZHdmIedfHDF5wAdKryJYxB2nedufROqywRRcE"
+};
+
+const DAY_NAMES = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const STATUS = {
+  pending:   { label: "بانتظار التأكيد", cls: "st-pending" },
+  confirmed: { label: "مؤكد",           cls: "st-confirmed" },
+  attended:  { label: "تم الحضور",       cls: "st-attended" },
+  noshow:    { label: "لم يحضر",         cls: "st-noshow" },
+  cancelled: { label: "ملغي",            cls: "st-cancelled" }
+};
+const ERRORS = {
+  name:      "اكتب الاسم بالكامل (3 حروف على الأقل).",
+  phone:     "رقم الموبايل مش مظبوط. اكتب 11 رقم.",
+  closed:    "العيادة مقفولة في اليوم ده.",
+  past:      "اليوم ده عدّى.",
+  far:       "الحجز متاح لحد 30 يوم قدام بس.",
+  slot:      "الميعاد ده مش من مواعيد العيادة.",
+  past_slot: "الميعاد ده فات. اختار ميعاد بعد كده.",
+  full:      "الميعاد ده اتكمل للأسف. اختار ميعاد تاني.",
+  duplicate: "فيه حجز بالفعل بنفس الرقم في الميعاد ده.",
+  code:      "حصلت مشكلة في توليد رقم الحجز. جرّب تاني.",
+  notfound:  "مفيش حجز بالبيانات دي. راجع رقم الموبايل ورقم الحجز.",
+  locked:    "الحجز ده اتقفل ومينفعش يتلغي من هنا. كلّم العيادة.",
+  pin:       "الرقم السري غلط.",
+  status:    "حالة غير معروفة.",
+  network:   "مش قادر أوصل للسيرفر. اتأكد من النت وجرّب تاني.",
+  http:      "السيرفر رجّع خطأ. جرّب تاني بعد شوية."
+};
+
+/* ====== حالة التطبيق ====== */
+const store = {
+  info: null,
+  infoError: false,
+  days: [],
+  book: { day: null, avail: null, slot: null, name: "", phone: "", note: "", busy: false, err: null },
+  ticket: null,
+  track: { phone: "", code: "", busy: false, result: null, err: null },
+  dash: { pin: "", day: null, data: null, busy: false, err: null, q: "", quick: null, avail: null, quickBusy: false },
+  last: null
+};
+
+/* ====== أدوات ====== */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function cairoToday() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+function cairoNowHM() {
+  return new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+}
+function addDays(iso, n) {
+  const d = new Date(iso + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function dowOf(iso) { return new Date(iso + "T12:00:00Z").getUTCDay(); }
+function fmtDay(iso) {
+  return new Intl.DateTimeFormat("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
+}
+function fmtDayShort(iso) {
+  return new Intl.DateTimeFormat("ar-EG-u-nu-latn", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
+}
+function fmtTime(hm) {
+  if (!hm) return "";
+  const parts = String(hm).split(":");
+  const h = Number(parts[0]), m = Number(parts[1]);
+  const ap = h < 12 ? "ص" : "م";
+  const h12 = h % 12 || 12;
+  return h12 + ":" + String(m).padStart(2, "0") + " " + ap;
+}
+function dayLabel(iso) {
+  const t = cairoToday();
+  if (iso === t) return "النهاردة";
+  if (iso === addDays(t, 1)) return "بكرة";
+  return fmtDay(iso);
+}
+function digitsOnly(s) { return String(s || "").replace(/\D/g, ""); }
+function toast(msg) {
+  const el = $("#toast");
+  if (!el) return;
+  el.innerHTML = "<div>" + esc(msg) + "</div>";
+  el.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.hidden = true; }, 3200);
+}
+async function copyText(txt) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(txt); return true; }
+  } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+/* ====== الاتصال بالباك-إند ====== */
+async function rpc(fn, body) {
+  let res;
+  try {
+    res = await fetch(SB.url + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": SB.key, "Authorization": "Bearer " + SB.key },
+      body: JSON.stringify(body || {})
+    });
+  } catch (e) {
+    throw { code: "network" };
+  }
+  if (!res.ok) {
+    let detail = "";
+    try { detail = await res.text(); } catch (e) {}
+    throw { code: "http", status: res.status, detail: detail };
+  }
+  try { return await res.json(); } catch (e) { throw { code: "http" }; }
+}
+function errMsg(e) {
+  if (!e) return ERRORS.http;
+  if (e.code === "network") return ERRORS.network;
+  if (ERRORS[e.code]) return ERRORS[e.code];
+  if (e.code === "http") return ERRORS.http;
+  return ERRORS.http;
+}
+
+/* ====== الراوتر ====== */
+function currentRoute() {
+  const raw = location.hash.replace(/^#\/?/, "");
+  const parts = raw.split("/").filter(Boolean);
+  return { name: parts[0] || "doctor", arg: parts[1] || null };
+}
+function go(path) { location.hash = "#/" + path; }
+window.addEventListener("hashchange", () => {
+  window.scrollTo(0, 0);
+  render();
+  const r = currentRoute();
+  if (r.name === "book" && store.book.day && !store.book.avail) loadAvail(store.book.day);
+  if (r.name === "dashboard" && store.dash.pin && !store.dash.data) dashLoad();
+});
+
+/* ====== الرسم ====== */
+let renderToken = 0;
+function render() {
+  const y = window.scrollY;
+  const r = currentRoute();
+  const app = $("#app");
+  if (r.name === "dashboard") { app.innerHTML = viewDashboard(); }
+  else if (r.name === "book") { app.innerHTML = viewBook(); }
+  else if (r.name === "ticket") { app.innerHTML = viewTicket(r.arg); }
+  else if (r.name === "track") { app.innerHTML = viewTrack(); }
+  else { app.innerHTML = viewDoctor(); }
+  window.scrollTo(0, y);
+}
+
+/* ====== أيقونات ====== */
+const IC = {
+  plus: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  cal: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  pin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>',
+  clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  check: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#1FDCAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  copy: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="8.5" y="8.5" width="11" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 6.5A2.5 2.5 0 0 0 13 4H7a3 3 0 0 0-3 3v6a2.5 2.5 0 0 0 2.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.9"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  refresh: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-2.4-5.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M20 4.5V9h-4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  lock: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10" width="15" height="10.5" rx="3.2" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 10V7.8a3.5 3.5 0 1 1 7 0V10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 4.5h2.2l1.6 4-2 1.4a10.5 10.5 0 0 0 5.3 5.3l1.4-2 4 1.6V17a2.5 2.5 0 0 1-2.7 2.5C11.4 19 5 12.6 4.5 7.2A2.5 2.5 0 0 1 7 4.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
+};
+
+/* ====== شاشة 1: صفحة الدكتور ====== */
+function topbar() {
+  const info = store.info;
+  return '<div class="topbar"><div class="in">' +
+    '<div class="brand"><div class="logo">' + IC.plus + '</div>' +
+      '<div><b>' + esc(info ? info.clinic_name : "عيادة النور للأطفال") + '</b>' +
+      '<span>' + (info ? esc(info.doctor_name) : "حجز المواعيد") + '</span></div></div>' +
+    '<button class="tb-btn" data-act="go" data-to="dashboard">لوحة العيادة</button>' +
+  '</div></div>';
+}
+
+function viewDoctor() {
+  if (store.infoError) {
+    return topbar() + '<div class="wrap short"><div class="card center mt2"><b>مش قادر أحمّل بيانات العيادة</b>' +
+      '<p class="small mt">اتأكد من اتصال النت وجرّب تاني.</p>' +
+      '<button class="btn primary mt" data-act="reload">حاول تاني</button></div></div>';
+  }
+  if (!store.info) {
+    return topbar() + '<div class="wrap short"><div class="skel mt2" style="height:190px;border-radius:26px"></div>' +
+      '<div class="skel mt"></div><div class="skel mt"></div></div>';
+  }
+  const info = store.info;
+  const today = cairoToday();
+  const openToday = (info.work_days || []).includes(dowOf(today));
+  const shifts = (info.shifts || []).map(s => fmtTime(s.start) + " – " + fmtTime(s.end)).join(" · ");
+  const workDaysText = (info.work_days || []).slice().sort((a, b) => (a === 0 ? 7 : a) - (b === 0 ? 7 : b))
+    .map(d => DAY_NAMES[d]).join(" · ");
+
+  return topbar() +
+  '<div class="wrap">' +
+    '<div class="hero">' +
+      '<div class="hero-top"><span class="pill ' + (openToday ? "open" : "closed") + '">' +
+        (openToday ? "العيادة مفتوحة النهاردة" : "العيادة مقفولة النهاردة") + '</span>' +
+        '<span class="pill">حجز أونلاين</span></div>' +
+      '<h1>' + esc(info.doctor_name) + '</h1>' +
+      '<p class="spec">' + esc(info.doctor_title) + '</p>' +
+      '<div class="hero-meta">' +
+        '<div><span>الكشف</span><b>' + esc(info.fee) + ' ج.م</b></div>' +
+        '<div><span>مدة الميعاد</span><b>' + esc(info.slot_minutes) + ' دقيقة</b></div>' +
+        '<div><span>الميعاد بياخد</span><b>' + esc(info.capacity) + ' مرضى</b></div>' +
+      '</div>' +
+      '<div class="hero-cta">' +
+        '<button class="btn primary" data-act="go" data-to="book">' + IC.cal + ' احجز ميعاد</button>' +
+        '<button class="btn ghost" data-act="go" data-to="track">عندي حجز — تابع الحالة</button>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<h2>العنوان</h2>' +
+      '<div class="row"><div class="ico">' + IC.pin + '</div><div class="txt">' +
+        '<b>' + esc(info.clinic_name) + '</b><span>' + esc(info.address) + '</span></div></div>' +
+      '<div class="divider"></div>' +
+      '<div class="row"><div class="ico">' + IC.phone + '</div><div class="txt">' +
+        '<b>تليفون العيادة</b><span><a href="tel:' + esc(digitsOnly(info.phone)) + '">' + esc(info.phone) + '</a></span></div></div>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<h2>مواعيد العمل</h2>' +
+      '<div class="kv"><span>الأيام</span><b>' + esc(workDaysText) + '</b></div>' +
+      '<div class="kv"><span>الفترات</span><b>' + esc(shifts) + '</b></div>' +
+      '<div class="kv"><span>الكشف</span><b>' + esc(info.fee) + ' جنيه</b></div>' +
+      '<p class="small mt">الميعاد الواحد بياخد ' + esc(info.capacity) + ' مرضى، فلو الميعاد اتكمل بيقفل أوتوماتيك.</p>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<h2>إزاي الحجز بيتم</h2>' +
+      '<ol class="steps" style="margin:0;padding:0">' +
+        '<li><div><b>اختار اليوم والميعاد</b>المواعيد المتاحة بتظهر من مواعيد العيادة الفعلية.</div></li>' +
+        '<li><div><b>اكتب اسمك ورقمك</b>وتاخد رقم حجز من 5 أرقام في الآخر.</div></li>' +
+        '<li><div><b>تابع حجزك</b>برقم الموبايل ورقم الحجز تعرف الميعاد وحالته، وتقدر تلغي.</div></li>' +
+      '</ol>' +
+    '</div>' +
+
+    '<div class="card"><h2>ملاحظات</h2><div class="note">' + esc(info.notice) + '</div></div>' +
+
+    '<div class="foot">نسخة تجريبية للعرض — أسماء المرضى والأرقام والحجوزات وهمية بالكامل.<br>' +
+      'العيادة والدكتور غير حقيقيين. <a href="#/dashboard">دخول العيادة</a></div>' +
+  '</div>';
+}
+
+/* ====== شاشة 2: الحجز ====== */
+function phead(title, sub) {
+  return '<div class="phead"><button class="back" data-act="go" data-to="doctor" aria-label="رجوع">' + IC.back + '</button>' +
+    '<div><h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div></div>';
+}
+
+function slotsHTML() {
+  const b = store.book;
+  if (!b.day) return '<p class="small mt">اختار اليوم الأول.</p>';
+  if (!b.avail) return '<div class="skel mt"></div><div class="skel mt"></div>';
+  if (b.avail.error) return '<div class="err">' + esc(errMsg({ code: b.avail.error })) + '</div>';
+  if (b.avail.closed) return '<div class="note mt">العيادة مقفولة في اليوم ده.</div>';
+  const now = cairoNowHM();
+  const isToday = b.day === cairoToday();
+  const groups = {};
+  (b.avail.slots || []).forEach(s => {
+    const key = s.shift || "المواعيد";
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(s);
+  });
+  let out = "";
+  Object.keys(groups).forEach(label => {
+    out += '<div class="shift">' + esc(label) + '</div><div class="slots">';
+    groups[label].forEach(s => {
+      const past = isToday && s.slot <= now;
+      const full = s.taken >= s.capacity;
+      const cls = past ? "past" : (full ? "full" : (b.slot === s.slot ? "on" : ""));
+      const sub = past ? "فات" : (full ? "مكتمل" : ("متبقي " + (s.capacity - s.taken)));
+      out += '<button class="slot ' + cls + '" ' + (past || full ? "disabled" : "") +
+        ' data-act="pick-slot" data-slot="' + esc(s.slot) + '">' +
+        '<b>' + esc(fmtTime(s.slot)) + '</b><span>' + esc(sub) + '</span></button>';
+    });
+    out += '</div>';
+  });
+  return out;
+}
+
+function viewBook() {
+  const b = store.book;
+  if (!store.info) return topbar() + '<div class="wrap short"><div class="skel mt2"></div></div>';
+  const step = b.slot ? 3 : (b.day ? 2 : 1);
+  const canSubmit = !!(b.day && b.slot && b.name.trim().length >= 3 && digitsOnly(b.phone).length >= 8 && !b.busy);
+
+  const daysHTML = store.days.map(iso => {
+    const on = iso === b.day;
+    return '<button class="day ' + (on ? "on" : "") + '" data-act="pick-day" data-day="' + iso + '">' +
+      '<span>' + DAY_NAMES[dowOf(iso)] + '</span><b>' + iso.slice(8, 10) + '</b>' +
+      '<em>' + esc(iso === cairoToday() ? "النهاردة" : fmtDayShort(iso).split(" ")[1] || "") + '</em></button>';
+  }).join("");
+
+  return topbar() +
+  '<div class="wrap">' +
+    phead("حجز ميعاد", "عيادة " + (store.info.clinic_name || "").replace("عيادة ", "")) +
+    '<div class="stepper"><i class="' + (step >= 1 ? "on" : "") + '"></i><i class="' + (step >= 2 ? "on" : "") + '"></i><i class="' + (step >= 3 ? "on" : "") + '"></i></div>' +
+
+    '<div class="card">' +
+      '<h2>1 · اختار اليوم</h2>' +
+      '<div class="days">' + daysHTML + '</div>' +
+      '<p class="small">' + (b.day ? esc(dayLabel(b.day)) : "اختار يوم من الأيام المتاحة") + '</p>' +
+    '</div>' +
+
+    '<div class="card">' +
+      '<h2>2 · اختار الميعاد</h2>' +
+      slotsHTML() +
+    '</div>' +
+
+    '<div class="card">' +
+      '<h2>3 · بياناتك</h2>' +
+      '<div class="field"><label for="f-name">الاسم بالكامل</label>' +
+        '<input id="f-name" data-field="name" value="' + esc(b.name) + '" placeholder="مثال: منى إبراهيم" autocomplete="name"></div>' +
+      '<div class="field"><label for="f-phone">رقم الموبايل</label>' +
+        '<input id="f-phone" data-field="phone" value="' + esc(b.phone) + '" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel">' +
+        '<div class="hint">هتستخدم الرقم ده مع رقم الحجز لمتابعة الحجز.</div></div>' +
+      '<div class="field"><label for="f-note">ملاحظة للعيادة (اختياري)</label>' +
+        '<textarea id="f-note" data-field="note" placeholder="مثال: طفل عنده حساسية من البنسلين">' + esc(b.note) + '</textarea></div>' +
+      (b.err ? '<div class="err">' + esc(b.err) + '</div>' : '') +
+    '</div>' +
+
+    '<div class="foot">الحجز مجاني، والكشف ' + esc(store.info.fee) + ' جنيه في العيادة.</div>' +
+  '</div>' +
+
+  '<div class="cta"><div class="in">' +
+    '<div class="meta"><b>' + (b.slot ? esc(fmtTime(b.slot)) + " · " + esc(dayLabel(b.day)) : "لسه مفيش ميعاد مختار") + '</b>' +
+      '<span>' + (b.slot ? "الكشف " + esc(store.info.fee) + " ج.م" : "اختار اليوم والميعاد") + '</span></div>' +
+    '<button class="btn primary" data-act="book-submit" ' + (canSubmit ? "" : "disabled") + '>' +
+      (b.busy ? "جاري الحجز…" : "تأكيد الحجز") + '</button>' +
+  '</div></div>';
+}
+
+/* ====== شاشة 3: تذكرة الحجز ====== */
+let ticketLoading = null;
+function ensureTicket(code) {
+  if (store.ticket && store.ticket.booking && store.ticket.booking.code === code) return;
+  if (store.ticket && store.ticket.error === "need_phone" && store.ticket.code === code) return;
+  if (ticketLoading === code) return;
+  ticketLoading = code;
+  store.ticket = { loading: true, code: code };
+  (async () => {
+    if (store.last && store.last.code === code && store.last.phone) {
+      try {
+        const res = await rpc("clinic_track", { p_phone: store.last.phone, p_code: code });
+        store.ticket = res.ok ? { booking: res.booking, phone: store.last.phone } : { error: "notfound", code: code };
+      } catch (e) { store.ticket = { error: "network", code: code }; }
+    } else {
+      store.ticket = { error: "need_phone", code: code };
+    }
+    ticketLoading = null;
+    render();
+  })();
+}
+
+function ticketCard(booking, opts) {
+  opts = opts || {};
+  const st = STATUS[booking.status] || STATUS.pending;
+  return '<div class="ticket">' +
+    '<div class="top">' +
+      '<div class="ok">' + IC.check + '</div>' +
+      '<h1>' + (opts.title || "تم حجز الميعاد") + '</h1>' +
+      '<p>' + esc(fmtDay(booking.day)) + ' — ' + esc(fmtTime(booking.slot)) + '</p>' +
+      '<div class="code-box"><span>رقم الحجز</span><b>' + esc(booking.code) + '</b></div>' +
+    '</div>' +
+    '<div class="body">' +
+      '<div class="tk-row"><span>الحالة</span><b><span class="st ' + st.cls + '">' + st.label + '</span></b></div>' +
+      '<div class="tk-row"><span>الدكتور</span><b>' + esc(store.info ? store.info.doctor_name : "") + '</b></div>' +
+      '<div class="tk-row"><span>العيادة</span><b>' + esc(store.info ? store.info.clinic_name : "") + '</b></div>' +
+      '<div class="tk-row"><span>الكشف</span><b>' + esc(store.info ? store.info.fee : "") + ' ج.م</b></div>' +
+      '<div class="tk-row"><span>العنوان</span><b style="max-width:60%">' + esc(store.info ? store.info.address : "") + '</b></div>' +
+      '<div class="tk-actions">' +
+        '<button class="btn soft" data-act="copy-code" data-code="' + esc(booking.code) + '">' + IC.copy + ' انسخ رقم الحجز</button>' +
+        '<button class="btn ghost" data-act="go" data-to="track">متابعة الحجز</button>' +
+      '</div>' +
+      '<p class="small mt">احتفظ برقم الحجز — هتحتاجه مع رقم الموبايل عشان تتابع أو تلغي.</p>' +
+    '</div>' +
+  '</div>';
+}
+
+function viewTicket(code) {
+  if (!code) { go("track"); return ""; }
+  ensureTicket(code);
+  const t = store.ticket;
+  let body;
+  if (!t || t.loading) {
+    body = '<div class="skel mt2" style="height:320px;border-radius:24px"></div>';
+  } else if (t.booking) {
+    body = ticketCard(t.booking, {});
+  } else if (t.error === "need_phone") {
+    body = '<div class="card mt2"><h2>افتح التذكرة</h2>' +
+      '<p class="small">اكتب رقم الموبايل اللي حجزت بيه عشان نعرض التذكرة رقم <b>' + esc(t.code) + '</b>.</p>' +
+      '<button class="btn primary mt" data-act="go" data-to="track">متابعة الحجز</button></div>';
+  } else {
+    body = '<div class="card mt2"><div class="err">' + esc(errMsg({ code: t.error })) + '</div>' +
+      '<button class="btn ghost mt" data-act="go" data-to="track">متابعة الحجز</button></div>';
+  }
+  return topbar() + '<div class="wrap short">' + phead("تذكرة الحجز", "رقم " + esc(code)) + body +
+    '<div class="mt2"><button class="btn ghost" data-act="new-booking">حجز ميعاد تاني</button></div></div>';
+}
+
+/* ====== شاشة 4: متابعة المريض ====== */
+function trackTimeline(booking) {
+  const s = booking.status;
+  const idx = s === "cancelled" ? -1 : (s === "attended" ? 2 : (s === "confirmed" ? 1 : 0));
+  const items = [["تم الحجز", idx >= 0], ["تأكيد العيادة", idx >= 1], ["الحضور", idx >= 2]];
+  return '<div class="tl">' + items.map((it, i) =>
+    '<div class="' + (it[1] ? (i === idx ? "now done" : "done") : "") + '">' + esc(it[0]) + '</div>').join("") + '</div>';
+}
+
+function viewTrack() {
+  const t = store.track;
+  const canLookup = digitsOnly(t.phone).length >= 8 && String(t.code).trim().length >= 3 && !t.busy;
+  let result = "";
+  if (t.err) result = '<div class="err">' + esc(t.err) + '</div>';
+  if (t.result) {
+    const b = t.result;
+    const st = STATUS[b.status] || STATUS.pending;
+    const cancellable = b.status === "pending" || b.status === "confirmed";
+    result = '<div class="card mt">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">' +
+        '<div><b style="font-size:17px">' + esc(fmtDay(b.day)) + '</b>' +
+        '<div class="small">' + esc(fmtTime(b.slot)) + ' · ' + esc(store.info ? store.info.doctor_name : "") + '</div></div>' +
+        '<span class="st ' + st.cls + '">' + st.label + '</span>' +
+      '</div>' +
+      trackTimeline(b) +
+      '<div class="tk-row"><span>رقم الحجز</span><b class="num">' + esc(b.code) + '</b></div>' +
+      '<div class="tk-row"><span>الاسم</span><b>' + esc(b.name) + '</b></div>' +
+      '<div class="tk-row"><span>العيادة</span><b style="max-width:62%">' + esc(store.info ? store.info.address : "") + '</b></div>' +
+      (cancellable ? '<button class="btn ghost mt" data-act="cancel-booking" data-code="' + esc(b.code) + '">إلغاء الحجز</button>' : '') +
+      (b.status === "attended" ? '<p class="small mt">الحجز اتسجل حضور. لو محتاج ميعاد جديد اعمل حجز تاني.</p>' : '') +
+    '</div>';
+  }
+  return topbar() +
+  '<div class="wrap short">' + phead("متابعة الحجز", "برقم الموبايل ورقم الحجز") +
+    '<div class="card">' +
+      '<div class="field"><label for="t-phone">رقم الموبايل</label>' +
+        '<input id="t-phone" data-field="t-phone" value="' + esc(t.phone) + '" inputmode="tel" placeholder="01xxxxxxxxx"></div>' +
+      '<div class="field"><label for="t-code">رقم الحجز</label>' +
+        '<input id="t-code" data-field="t-code" value="' + esc(t.code) + '" inputmode="numeric" placeholder="5 أرقام" class="num"></div>' +
+      '<button class="btn primary mt" data-act="track-submit" ' + (canLookup ? "" : "disabled") + '>' +
+        (t.busy ? "بيدوّر…" : "اعرض الحجز") + '</button>' +
+    '</div>' +
+    result +
+    '<div class="foot">مش لاقي رقم الحجز؟ كلّم العيادة على ' + esc(store.info ? store.info.phone : "") + '</div>' +
+  '</div>';
+}
+
+/* ====== لوحة العيادة ====== */
+function viewPinGate() {
+  const d = store.dash;
+  return '<div class="gate">' +
+    '<div class="logo">' + IC.lock + '</div>' +
+    '<h1>لوحة العيادة</h1>' +
+    '<p>اكتب الرقم السري عشان تشوف حجوزات اليوم</p>' +
+    '<div class="dots ' + (d.err ? "shake" : "") + '">' + [0, 1, 2, 3].map(i => '<i class="' + (d.pin.length > i ? "on" : "") + '"></i>').join("") + '</div>' +
+    (d.err ? '<div class="err" style="margin-top:14px">' + esc(d.err) + '</div>' : '') +
+    '<div class="pad">' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button data-act="pin" data-d="' + n + '">' + n + '</button>').join("") +
+      '<button class="wide" data-act="pin-del">مسح</button>' +
+      '<button data-act="pin" data-d="0">0</button>' +
+      '<button class="ok" data-act="pin-ok">' + (d.busy ? "…" : "دخول") + '</button>' +
+    '</div>' +
+    '<div class="hintline">الرقم السري بيتشيّك في السيرفر مش في المتصفح.<br>' +
+      '<a href="#/" style="color:#9FB4FF">رجوع لصفحة العيادة</a></div>' +
+  '</div>';
+}
+
+function bookingRow(b) {
+  const st = STATUS[b.status] || STATUS.pending;
+  const acts = [];
+  if (b.status === "pending") {
+    acts.push(['confirmed', 'تأكيد', 'p']);
+    acts.push(['attended', 'حضر', 'ok']);
+    acts.push(['cancelled', 'إلغاء', 'dg']);
+  } else if (b.status === "confirmed") {
+    acts.push(['attended', 'حضر', 'ok']);
+    acts.push(['noshow', 'لم يحضر', 'warn']);
+    acts.push(['cancelled', 'إلغاء', 'dg']);
+  } else {
+    acts.push(['confirmed', 'رجوع', '']);
+  }
+  return '<div class="bk ' + (b.status === "cancelled" ? "dim" : "") + '">' +
+    '<div class="bk-top">' +
+      '<div class="bk-time">' + esc(fmtTime(b.slot)) + '</div>' +
+      '<div class="bk-main"><b>' + esc(b.name) + '</b>' +
+        '<span><a href="tel:' + esc(b.phone) + '">' + esc(b.phone) + '</a> · رقم ' + esc(b.code) +
+        (b.source === "phone" ? " · تليفون" : "") + '</span></div>' +
+      '<span class="st ' + st.cls + '">' + st.label + '</span>' +
+    '</div>' +
+    (b.note ? '<div class="small mt" style="background:#FBFCFE;border-radius:10px;padding:7px 10px">' + esc(b.note) + '</div>' : '') +
+    '<div class="bk-acts">' + acts.map(a =>
+      '<button class="abtn ' + a[2] + '" data-act="set-status" data-id="' + esc(b.id) + '" data-status="' + a[0] + '">' + a[1] + '</button>'
+    ).join("") + '</div>' +
+  '</div>';
+}
+
+function quickSheet() {
+  const q = store.dash.quick;
+  if (!q) return "";
+  const av = store.dash.avail;
+  let slotHTML = '<div class="skel mt"></div>';
+  if (av && !av.error) {
+    const now = cairoNowHM();
+    const isToday = q.day === cairoToday();
+    slotHTML = (av.slots || []).map(s => {
+      const past = isToday && s.slot <= now;
+      const full = s.taken >= s.capacity;
+      return '<button class="slot ' + (q.slot === s.slot ? "on" : "") + ' ' + (past ? "past" : (full ? "full" : "")) + '" ' +
+        (past || full ? "disabled" : "") + ' data-act="quick-slot" data-slot="' + esc(s.slot) + '">' +
+        '<b>' + esc(fmtTime(s.slot)) + '</b><span>' + (past ? "فات" : (full ? "مكتمل" : "متبقي " + (s.capacity - s.taken))) + '</span></button>';
+    }).join("");
+  }
+  const canSave = q.name.trim().length >= 3 && digitsOnly(q.phone).length >= 8 && q.slot && !store.dash.quickBusy;
+  return '<div class="sheet" data-act="quick-bg"><div class="panel">' +
+    '<div class="grab"></div>' +
+    '<h2>حجز سريع من التليفون</h2>' +
+    '<p class="sub">اكتب الاسم والرقم، اختار الميعاد، وخلص.</p>' +
+    '<div class="field"><label for="q-phone">رقم الموبايل</label>' +
+      '<input id="q-phone" data-field="q-phone" value="' + esc(q.phone) + '" inputmode="tel" placeholder="01xxxxxxxxx"></div>' +
+    '<div class="field"><label for="q-name">الاسم</label>' +
+      '<input id="q-name" data-field="q-name" value="' + esc(q.name) + '" placeholder="اسم المريض"></div>' +
+    '<div class="days mt">' +
+      store.days.slice(0, 7).map(iso => '<button class="day ' + (q.day === iso ? "on" : "") + '" data-act="quick-day" data-day="' + iso + '">' +
+        '<span>' + DAY_NAMES[dowOf(iso)] + '</span><b>' + iso.slice(8, 10) + '</b></button>').join("") +
+    '</div>' +
+    '<div class="shift">المواعيد</div><div class="slots">' + slotHTML + '</div>' +
+    (q.err ? '<div class="err">' + esc(q.err) + '</div>' : '') +
+    '<button class="btn primary mt2" data-act="quick-submit" ' + (canSave ? "" : "disabled") + '>' +
+      (store.dash.quickBusy ? "بيتحفظ…" : "أضف الحجز") + '</button>' +
+    '<button class="btn ghost mt" data-act="quick-close">إلغاء</button>' +
+  '</div></div>';
+}
+
+function viewDashboard() {
+  const d = store.dash;
+  if (!d.pin) return viewPinGate();
+  if (!d.data && d.err) {
+    return '<div class="wrap short"><div class="card center mt2"><b>مش قادر أحمّل حجوزات اليوم</b>' +
+      '<p class="small mt">' + esc(d.err) + '</p>' +
+      '<button class="btn primary mt" data-act="dash-refresh">حاول تاني</button>' +
+      '<button class="btn ghost mt" data-act="dash-lock">خروج</button></div></div>';
+  }
+  if (!d.data) {
+    if (!d.busy) dashLoad();
+    return '<div class="wrap"><div class="dash"><div class="dash-top"><div class="logo">' + IC.plus + '</div>' +
+      '<div><b>لوحة العيادة</b><span>جاري التحميل…</span></div></div></div>' +
+      '<div class="skel mt2"></div><div class="skel mt"></div><div class="skel mt"></div></div>';
+  }
+  const data = d.data;
+  const stats = data.stats || {};
+  const q = d.q.trim();
+  const list = (data.bookings || []).filter(b =>
+    !q || b.name.indexOf(q) >= 0 || b.phone.indexOf(digitsOnly(q) || q) >= 0 || b.code.indexOf(q) >= 0);
+  const isToday = d.day === cairoToday();
+
+  return '<div class="wrap">' +
+    '<div class="dash">' +
+      '<div class="dash-top"><div class="logo">' + IC.plus + '</div>' +
+        '<div><b>لوحة العيادة</b><span>' + esc(store.info ? store.info.doctor_name : "") + '</span></div>' +
+        '<button class="icon-btn" data-act="dash-refresh" aria-label="تحديث">' + IC.refresh + '</button>' +
+        '<button class="icon-btn" data-act="dash-lock" aria-label="خروج">' + IC.lock + '</button>' +
+      '</div>' +
+      '<div class="dash-date">' +
+        '<button class="icon-btn" data-act="dash-shift" data-n="-1" aria-label="اليوم السابق">›</button>' +
+        '<b>' + esc(dayLabel(d.day)) + '</b>' +
+        '<button class="icon-btn" data-act="dash-shift" data-n="1" aria-label="اليوم التالي">‹</button>' +
+      '</div>' +
+      '<div class="small" style="color:rgba(255,255,255,.6);margin-top:2px">' + esc(fmtDay(d.day)) + (data.closed ? " · العيادة مقفولة" : "") + '</div>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>' + (stats.total || 0) + '</b><span>إجمالي</span></div>' +
+        '<div class="stat p"><b>' + (stats.pending || 0) + '</b><span>منتظر</span></div>' +
+        '<div class="stat c"><b>' + (stats.confirmed || 0) + '</b><span>مؤكد</span></div>' +
+        '<div class="stat a"><b>' + (stats.attended || 0) + '</b><span>حضر</span></div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="search">' + IC.search +
+      '<input id="dash-q" data-field="dash-q" value="' + esc(d.q) + '" placeholder="دوّر بالاسم أو الرقم أو رقم الحجز">' +
+    '</div>' +
+    '<div class="small mt" style="display:flex;justify-content:space-between">' +
+      '<span>' + list.length + ' حجز</span>' +
+      '<span>' + (isToday ? "النهاردة" : esc(fmtDayShort(d.day))) + ' · اتحدّث ' + esc(new Date().toLocaleTimeString("ar-EG-u-nu-latn", { hour: "2-digit", minute: "2-digit" })) + '</span>' +
+    '</div>' +
+
+    (list.length ? list.map(bookingRow).join("") :
+      '<div class="empty"><b>' + (q ? "مفيش نتائج للبحث ده" : "مفيش حجوزات في اليوم ده") + '</b>' +
+      (q ? "جرّب رقم تاني." : "تقدر تضيف حجز من التليفون في ثانية.") + '</div>') +
+
+    '<div style="height:70px"></div>' +
+  '</div>' +
+  '<button class="fab" data-act="quick-open">' + IC.plus + ' حجز سريع</button>' +
+  quickSheet();
+}
+
+/* ====== تحميل البيانات ====== */
+function buildDays() {
+  const t = cairoToday();
+  const out = [];
+  const wd = (store.info && store.info.work_days) || [0, 1, 2, 3, 4, 6];
+  for (let i = 0; i < 40 && out.length < 14; i++) {
+    const iso = addDays(t, i);
+    if (wd.indexOf(dowOf(iso)) >= 0) out.push(iso);
+  }
+  return out;
+}
+
+async function loadAvail(day) {
+  if (!day) return;
+  store.book.avail = null;
+  render();
+  try {
+    store.book.avail = await rpc("clinic_availability", { p_day: day });
+  } catch (e) {
+    store.book.avail = { error: e && e.code === "network" ? "network" : "http" };
+  }
+  render();
+}
+
+async function submitBooking() {
+  const b = store.book;
+  if (b.busy) return;
+  b.err = null;
+  const phone = digitsOnly(b.phone);
+  if (b.name.trim().length < 3) { b.err = ERRORS.name; render(); return; }
+  if (phone.length < 8) { b.err = ERRORS.phone; render(); return; }
+  if (!b.day || !b.slot) { b.err = "اختار اليوم والميعاد الأول."; render(); return; }
+  b.busy = true;
+  render();
+  try {
+    const res = await rpc("clinic_book", {
+      p_day: b.day, p_slot: b.slot, p_name: b.name.trim(), p_phone: phone, p_note: b.note.trim() || null
+    });
+    b.busy = false;
+    if (res && res.ok) {
+      store.last = { code: res.booking.code, phone: phone };
+      try { localStorage.setItem("clinic.last", JSON.stringify(store.last)); } catch (e) {}
+      store.ticket = { booking: res.booking, phone: phone };
+      store.track = { phone: phone, code: res.booking.code, busy: false, result: null, err: null };
+      location.hash = "#/ticket/" + res.booking.code;
+      render();
+      return;
+    }
+    if (res && res.error === "duplicate") {
+      b.err = "عندك حجز بالفعل في الميعاد ده — رقم الحجز " + res.code + ". تقدر تتابعه من صفحة المتابعة.";
+      store.last = { code: res.code, phone: phone };
+      try { localStorage.setItem("clinic.last", JSON.stringify(store.last)); } catch (e) {}
+    } else {
+      b.err = ERRORS[res && res.error] || ERRORS.http;
+    }
+    render();
+    if (res && (res.error === "full" || res.error === "slot")) loadAvail(b.day);
+  } catch (e) {
+    b.busy = false;
+    b.err = errMsg(e);
+    render();
+  }
+}
+
+async function trackLookup() {
+  const t = store.track;
+  t.err = null; t.result = null; t.busy = true;
+  render();
+  try {
+    const r = await rpc("clinic_track", { p_phone: digitsOnly(t.phone), p_code: String(t.code).trim() });
+    if (r && r.ok) t.result = r.booking;
+    else t.err = ERRORS[r && r.error] || ERRORS.notfound;
+  } catch (e) { t.err = errMsg(e); }
+  t.busy = false;
+  render();
+}
+
+async function cancelBooking(code) {
+  if (!window.confirm("متأكد إنك عايز تلغي الحجز؟")) return;
+  const t = store.track;
+  try {
+    const r = await rpc("clinic_cancel", { p_phone: digitsOnly(t.phone), p_code: code });
+    if (r && r.ok) { t.result = r.booking; toast("تم إلغاء الحجز"); }
+    else { t.err = ERRORS[r && r.error] || ERRORS.http; }
+  } catch (e) { t.err = errMsg(e); }
+  render();
+}
+
+async function dashLoad(silent) {
+  const d = store.dash;
+  if (!d.pin) { render(); return; }
+  if (d.busy) return;
+  if (!silent && document.activeElement && document.activeElement.tagName === "INPUT") return;
+  d.busy = true;
+  if (!d.data) render();
+  try {
+    const r = await rpc("clinic_day", { p_pin: d.pin, p_day: d.day });
+    if (r && r.ok) { d.data = r; d.err = null; }
+    else if (r && r.error === "pin") {
+      d.pin = ""; d.data = null; d.err = ERRORS.pin;
+      try { sessionStorage.removeItem("clinic.pin"); } catch (e) {}
+    }
+  } catch (e) {
+    if (!d.data) { d.err = errMsg(e); }
+    else { toast(errMsg(e)); }
+  }
+  d.busy = false;
+  render();
+}
+
+async function dashLogin() {
+  const d = store.dash;
+  d.busy = true; d.err = null;
+  render();
+  try {
+    const r = await rpc("clinic_day", { p_pin: d.pin, p_day: d.day || cairoToday() });
+    if (r && r.ok) {
+      d.data = r; d.err = null;
+      try { sessionStorage.setItem("clinic.pin", d.pin); } catch (e) {}
+    } else {
+      d.pin = ""; d.err = ERRORS.pin;
+    }
+  } catch (e) {
+    d.pin = ""; d.err = errMsg(e);
+  }
+  d.busy = false;
+  render();
+}
+
+async function setStatus(id, status) {
+  const d = store.dash;
+  try {
+    const r = await rpc("clinic_set_status", { p_pin: d.pin, p_id: id, p_status: status });
+    if (r && r.ok) { toast("تم التحديث"); }
+    else { toast(ERRORS[r && r.error] || ERRORS.http); }
+  } catch (e) { toast(errMsg(e)); }
+  await dashLoad(true);
+}
+
+async function quickLoadAvail(day) {
+  store.dash.avail = null;
+  render();
+  try { store.dash.avail = await rpc("clinic_availability", { p_day: day }); }
+  catch (e) { store.dash.avail = { error: "network" }; }
+  render();
+}
+
+async function quickSubmit() {
+  const d = store.dash, q = d.quick;
+  if (!q || d.quickBusy) return;
+  q.err = null;
+  if (q.name.trim().length < 3) { q.err = ERRORS.name; render(); return; }
+  if (digitsOnly(q.phone).length < 8) { q.err = ERRORS.phone; render(); return; }
+  if (!q.slot) { q.err = "اختار الميعاد."; render(); return; }
+  d.quickBusy = true;
+  render();
+  try {
+    const r = await rpc("clinic_quick_book", {
+      p_pin: d.pin, p_day: q.day, p_slot: q.slot, p_name: q.name.trim(), p_phone: digitsOnly(q.phone)
+    });
+    d.quickBusy = false;
+    if (r && r.ok) {
+      d.quick = null;
+      toast("تم إضافة الحجز — رقم " + r.booking.code);
+      await dashLoad(true);
+    } else {
+      q.err = ERRORS[r && r.error] || ERRORS.http;
+      render();
+      if (r && r.error === "full") quickLoadAvail(q.day);
+    }
+  } catch (e) {
+    d.quickBusy = false;
+    q.err = errMsg(e);
+    render();
+  }
+}
+
+/* ====== الأحداث ====== */
+function syncButtons() {
+  const b = store.book;
+  const bs = document.querySelector('[data-act="book-submit"]');
+  if (bs) bs.disabled = !(b.day && b.slot && b.name.trim().length >= 3 && digitsOnly(b.phone).length >= 8) || b.busy;
+  const ts = document.querySelector('[data-act="track-submit"]');
+  if (ts) ts.disabled = !(digitsOnly(store.track.phone).length >= 8 && String(store.track.code).trim().length >= 3) || store.track.busy;
+  const qs = document.querySelector('[data-act="quick-submit"]');
+  if (qs && store.dash.quick) {
+    const q = store.dash.quick;
+    qs.disabled = !(q.name.trim().length >= 3 && digitsOnly(q.phone).length >= 8 && q.slot) || store.dash.quickBusy;
+  }
+  const meta = document.querySelector(".cta .meta b");
+  if (meta && b.slot) meta.textContent = fmtTime(b.slot) + " · " + dayLabel(b.day);
+}
+
+document.addEventListener("input", (ev) => {
+  const f = ev.target && ev.target.dataset ? ev.target.dataset.field : null;
+  if (!f) return;
+  const v = ev.target.value;
+  if (f === "name") store.book.name = v;
+  else if (f === "phone") store.book.phone = v;
+  else if (f === "note") store.book.note = v;
+  else if (f === "t-phone") store.track.phone = v;
+  else if (f === "t-code") store.track.code = v;
+  else if (f === "dash-q") store.dash.q = v;
+  else if (f === "q-phone") { store.dash.quick.phone = v; }
+  else if (f === "q-name") { store.dash.quick.name = v; }
+  if (f === "dash-q") {
+    render();
+    const inp = document.getElementById("dash-q");
+    if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
+    return;
+  }
+  syncButtons();
+});
+
+document.addEventListener("click", async (ev) => {
+  const el = ev.target.closest("[data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+  const b = store.book, d = store.dash, t = store.track;
+
+  if (act === "go") { go(el.dataset.to); return; }
+  if (act === "reload") { location.reload(); return; }
+
+  if (act === "new-booking") {
+    store.book = { day: store.days[0] || null, avail: null, slot: null, name: "", phone: "", note: "", busy: false, err: null };
+    go("book");
+    loadAvail(store.book.day);
+    return;
+  }
+
+  if (act === "pick-day") {
+    b.day = el.dataset.day; b.slot = null; b.err = null;
+    render();
+    loadAvail(b.day);
+    return;
+  }
+
+  if (act === "pick-slot") { b.slot = el.dataset.slot; b.err = null; render(); return; }
+
+  if (act === "book-submit") { await submitBooking(); return; }
+
+  if (act === "copy-code") {
+    const ok = await copyText(el.dataset.code);
+    toast(ok ? "تم نسخ رقم الحجز" : "انسخ الرقم يدوي: " + el.dataset.code);
+    return;
+  }
+
+  if (act === "track-submit") { await trackLookup(); return; }
+  if (act === "cancel-booking") { await cancelBooking(el.dataset.code); return; }
+
+  if (act === "pin") {
+    if (d.pin.length < 4) { d.pin += el.dataset.d; d.err = null; render(); if (d.pin.length === 4) await dashLogin(); }
+    return;
+  }
+  if (act === "pin-del") { d.pin = d.pin.slice(0, -1); d.err = null; render(); return; }
+  if (act === "pin-ok") { await dashLogin(); return; }
+
+  if (act === "dash-lock") {
+    d.pin = ""; d.data = null; d.err = null; d.quick = null;
+    try { sessionStorage.removeItem("clinic.pin"); } catch (e) {}
+    render();
+    return;
+  }
+  if (act === "dash-refresh") { await dashLoad(); return; }
+  if (act === "dash-shift") {
+    d.day = addDays(d.day, Number(el.dataset.n));
+    d.data = null;
+    render();
+    await dashLoad();
+    return;
+  }
+  if (act === "set-status") { await setStatus(el.dataset.id, el.dataset.status); return; }
+
+  if (act === "quick-open") {
+    d.quick = { phone: "", name: "", day: d.day || cairoToday(), slot: null, err: null };
+    d.avail = null;
+    render();
+    quickLoadAvail(d.quick.day);
+    return;
+  }
+  if (act === "quick-close") { d.quick = null; d.avail = null; render(); return; }
+  if (act === "quick-bg") { if (ev.target === el) { d.quick = null; d.avail = null; render(); } return; }
+  if (act === "quick-day") {
+    d.quick.day = el.dataset.day; d.quick.slot = null;
+    render();
+    quickLoadAvail(d.quick.day);
+    return;
+  }
+  if (act === "quick-slot") { d.quick.slot = el.dataset.slot; render(); return; }
+  if (act === "quick-submit") { await quickSubmit(); return; }
+});
+
+/* ====== الإقلاع ====== */
+async function boot() {
+  try { store.last = JSON.parse(localStorage.getItem("clinic.last") || "null"); } catch (e) { store.last = null; }
+  store.dash.day = cairoToday();
+  try {
+    const saved = sessionStorage.getItem("clinic.pin");
+    if (saved) store.dash.pin = saved;
+  } catch (e) {}
+
+  try {
+    store.info = await rpc("clinic_info");
+  } catch (e) {
+    store.infoError = true;
+  }
+  store.days = store.info ? buildDays() : [];
+  if (!store.book.day && store.days.length) store.book.day = store.days[0];
+
+  render();
+
+  const r = currentRoute();
+  if (r.name === "book" && store.book.day && !store.book.avail) loadAvail(store.book.day);
+  if (r.name === "dashboard" && store.dash.pin) dashLoad();
+
+  setInterval(() => {
+    const rr = currentRoute();
+    if (rr.name === "dashboard" && store.dash.pin && store.dash.data && !store.dash.quick &&
+        document.visibilityState === "visible" && !(document.activeElement && document.activeElement.tagName === "INPUT")) {
+      dashLoad(true);
+    }
+  }, 45000);
+}
+
+boot();
+</script>
+</body>
+</html>
