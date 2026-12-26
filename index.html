@@ -315,7 +315,7 @@ const store = {
   book: { day: null, avail: null, slot: null, name: "", phone: "", note: "", busy: false, err: null },
   ticket: null,
   track: { phone: "", code: "", busy: false, result: null, err: null },
-  dash: { pin: "", day: null, data: null, busy: false, err: null, q: "", quick: null, avail: null, quickBusy: false },
+  dash: { pin: "", key: "", day: null, data: null, busy: false, err: null, q: "", quick: null, avail: null, quickBusy: false },
   last: null
 };
 
@@ -417,7 +417,7 @@ window.addEventListener("hashchange", () => {
   render();
   const r = currentRoute();
   if (r.name === "book" && store.book.day && !store.book.avail) loadAvail(store.book.day);
-  if (r.name === "dashboard" && store.dash.pin && !store.dash.data) dashLoad();
+  if (r.name === "dashboard" && store.dash.key && !store.dash.data) dashLoad();
 });
 
 /* ====== الرسم ====== */
@@ -474,8 +474,8 @@ function viewDoctor() {
   const today = cairoToday();
   const openToday = (info.work_days || []).includes(dowOf(today));
   const shifts = (info.shifts || []).map(s => fmtTime(s.start) + " – " + fmtTime(s.end)).join(" · ");
-  const workDaysText = (info.work_days || []).slice().sort((a, b) => (a === 0 ? 7 : a) - (b === 0 ? 7 : b))
-    .map(d => DAY_NAMES[d]).join(" · ");
+  const WD_ORDER = [6, 0, 1, 2, 3, 4, 5];
+  const workDaysText = WD_ORDER.filter(d => (info.work_days || []).indexOf(d) >= 0).map(d => DAY_NAMES[d]).join(" · ");
 
   return topbar() +
   '<div class="wrap">' +
@@ -741,7 +741,8 @@ function viewPinGate() {
     '<h1>لوحة العيادة</h1>' +
     '<p>اكتب الرقم السري عشان تشوف حجوزات اليوم</p>' +
     '<div class="dots ' + (d.err ? "shake" : "") + '">' + [0, 1, 2, 3].map(i => '<i class="' + (d.pin.length > i ? "on" : "") + '"></i>').join("") + '</div>' +
-    (d.err ? '<div class="err" style="margin-top:14px">' + esc(d.err) + '</div>' : '') +
+    '<div style="min-height:52px;display:flex;align-items:center;justify-content:center;padding-top:10px">' +
+      (d.err ? '<div class="err">' + esc(d.err) + '</div>' : '') + '</div>' +
     '<div class="pad">' +
       [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button data-act="pin" data-d="' + n + '">' + n + '</button>').join("") +
       '<button class="wide" data-act="pin-del">مسح</button>' +
@@ -821,7 +822,7 @@ function quickSheet() {
 
 function viewDashboard() {
   const d = store.dash;
-  if (!d.pin) return viewPinGate();
+  if (!d.key) return viewPinGate();
   if (!d.data && d.err) {
     return '<div class="wrap short"><div class="card center mt2"><b>مش قادر أحمّل حجوزات اليوم</b>' +
       '<p class="small mt">' + esc(d.err) + '</p>' +
@@ -970,16 +971,16 @@ async function cancelBooking(code) {
 
 async function dashLoad(silent) {
   const d = store.dash;
-  if (!d.pin) { render(); return; }
+  if (!d.key) { render(); return; }
   if (d.busy) return;
   if (!silent && document.activeElement && document.activeElement.tagName === "INPUT") return;
   d.busy = true;
   if (!d.data) render();
   try {
-    const r = await rpc("clinic_day", { p_pin: d.pin, p_day: d.day });
+    const r = await rpc("clinic_day", { p_pin: d.key, p_day: d.day });
     if (r && r.ok) { d.data = r; d.err = null; }
     else if (r && r.error === "pin") {
-      d.pin = ""; d.data = null; d.err = ERRORS.pin;
+      d.key = ""; d.pin = ""; d.data = null; d.err = ERRORS.pin;
       try { sessionStorage.removeItem("clinic.pin"); } catch (e) {}
     }
   } catch (e) {
@@ -992,13 +993,15 @@ async function dashLoad(silent) {
 
 async function dashLogin() {
   const d = store.dash;
+  if (d.pin.length < 4) { render(); return; }
+  const candidate = d.pin;
   d.busy = true; d.err = null;
   render();
   try {
-    const r = await rpc("clinic_day", { p_pin: d.pin, p_day: d.day || cairoToday() });
+    const r = await rpc("clinic_day", { p_pin: candidate, p_day: d.day || cairoToday() });
     if (r && r.ok) {
-      d.data = r; d.err = null;
-      try { sessionStorage.setItem("clinic.pin", d.pin); } catch (e) {}
+      d.key = candidate; d.pin = ""; d.data = r; d.err = null;
+      try { sessionStorage.setItem("clinic.pin", candidate); } catch (e) {}
     } else {
       d.pin = ""; d.err = ERRORS.pin;
     }
@@ -1012,7 +1015,7 @@ async function dashLogin() {
 async function setStatus(id, status) {
   const d = store.dash;
   try {
-    const r = await rpc("clinic_set_status", { p_pin: d.pin, p_id: id, p_status: status });
+    const r = await rpc("clinic_set_status", { p_pin: d.key, p_id: id, p_status: status });
     if (r && r.ok) { toast("تم التحديث"); }
     else { toast(ERRORS[r && r.error] || ERRORS.http); }
   } catch (e) { toast(errMsg(e)); }
@@ -1038,7 +1041,7 @@ async function quickSubmit() {
   render();
   try {
     const r = await rpc("clinic_quick_book", {
-      p_pin: d.pin, p_day: q.day, p_slot: q.slot, p_name: q.name.trim(), p_phone: digitsOnly(q.phone)
+      p_pin: d.key, p_day: q.day, p_slot: q.slot, p_name: q.name.trim(), p_phone: digitsOnly(q.phone)
     });
     d.quickBusy = false;
     if (r && r.ok) {
@@ -1138,7 +1141,7 @@ document.addEventListener("click", async (ev) => {
   if (act === "pin-ok") { await dashLogin(); return; }
 
   if (act === "dash-lock") {
-    d.pin = ""; d.data = null; d.err = null; d.quick = null;
+    d.pin = ""; d.key = ""; d.data = null; d.err = null; d.quick = null;
     try { sessionStorage.removeItem("clinic.pin"); } catch (e) {}
     render();
     return;
@@ -1178,7 +1181,7 @@ async function boot() {
   store.dash.day = cairoToday();
   try {
     const saved = sessionStorage.getItem("clinic.pin");
-    if (saved) store.dash.pin = saved;
+    if (saved) store.dash.key = saved;
   } catch (e) {}
 
   try {
@@ -1193,11 +1196,11 @@ async function boot() {
 
   const r = currentRoute();
   if (r.name === "book" && store.book.day && !store.book.avail) loadAvail(store.book.day);
-  if (r.name === "dashboard" && store.dash.pin) dashLoad();
+  if (r.name === "dashboard" && store.dash.key) dashLoad();
 
   setInterval(() => {
     const rr = currentRoute();
-    if (rr.name === "dashboard" && store.dash.pin && store.dash.data && !store.dash.quick &&
+    if (rr.name === "dashboard" && store.dash.key && store.dash.data && !store.dash.quick &&
         document.visibilityState === "visible" && !(document.activeElement && document.activeElement.tagName === "INPUT")) {
       dashLoad(true);
     }
